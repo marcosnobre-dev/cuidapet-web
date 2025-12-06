@@ -1,0 +1,274 @@
+/* Página de Animais - destaque para a lista */
+.animais-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: 24px;
+}
+
+.animais-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.animais-header h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: 'Fredoka One', cursive;
+}
+
+.animais-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.animais-content {
+  display: grid;
+  grid-template-columns: 360px 1fr; /* cadastro à esquerda, lista em evidência à direita */
+  gap: 24px;
+}
+
+/* No mobile, foca lista primeiro e formulário abaixo */
+@media (max-width: 900px) {
+  .animais-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Painel do formulário - visual leve para não competir com a lista */
+.form-panel {
+  position: relative;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  font-size: 0.92rem; /* fonte menor no painel de cadastro */
+  position: relative; /* garante que o ícone fique dentro do card */
+}
+
+.form-card h2 {
+  margin-top: 0;
+  color: var(--color-primary);
+  font-size: 18px; /* título um pouco menor */
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-card input {
+  padding: 12px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background: #fff;
+}
+
+.form-card input:focus {
+  border-color: var(--color-primary);
+}
+
+.form-card button {
+  background: var(--color-primary);
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.05s ease;
+}
+
+.form-card button:hover {
+  background: var(--color-accent);
+}
+
+.form-card button:active {
+  transform: translateY(1px);
+}
+
+/* Ícone de patinha sutil no topo do formulário */
+.form-card::before {
+  content: "✦";
+  position: absolute;
+  top: 6px;   /* coloca o ícone dentro do card, evitando sobreposição com a toolbar */
+  right: 12px;
+  font-size: 18px;
+  opacity: 0.8;
+  color: var(--color-secondary);
+  font-weight: bold;
+}
+
+/* Lista de animais em evidência */
+.animais-list-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 16px 8px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.animais-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.animais-list-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.count-badge {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.animais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.animal-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff 60%, var(--color-secondary-light) 100%);
+  border: 2px solid var(--color-secondary-light);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.animal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+  border-color: var(--color-secondary);
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  position: relative;
+}
+
+.avatar::after {
+  content: "★";
+  position: absolute;
+  bottom: -8px;
+  right: -6px;
+  font-size: 14px;
+  color: var(--color-secondary);
+  background: var(--color-white);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.animal-info {
+  min-width: 0;
+}
+
+.animal-name {
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0 0 4px 0;
+}
+
+.animal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  background: #fff;
+  border: 1px solid var(--color-secondary);
+  color: #444;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-state {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  border: 2px dashed var(--color-secondary);
+}
+
+.empty-state h3 {
+  margin: 0 0 8px 0;
+  color: var(--color-primary);
+}
+
+.empty-state p { margin: 0 0 14px 0; }
+
+.cta-button {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Botão de exclusão */
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ff4757;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  opacity: 0.7;
+  z-index: 10; /* Garante que esteja acima de outros elementos */
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  background: #ff3838;
+}
+
+.animal-card {
+  position: relative; /* Para permitir posicionamento absoluto do botão */
+}

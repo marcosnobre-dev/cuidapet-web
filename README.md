@@ -1,70 +1,143 @@
-# Getting Started with Create React App
+# 🐾 CuidaPet - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicação frontend para gerenciamento de cuidados com animais de estimação. Desenvolvida em React, oferece funcionalidades para cadastro de animais, agendamento de tosas e vacinações, além de um sistema de e-commerce para produtos para pets.
 
-## Available Scripts
+## 🚀 Sobre o Projeto
 
-In the project directory, you can run:
+CuidaPet é uma plataforma completa para proprietários de animais de estimação cuidarem melhor de seus pets. O sistema inclui:
 
-### `npm start`
+- **Gerenciamento de Animais**: Cadastro e controle de dados dos seus animais de estimação
+- **Tosas**: Agendamento e histórico de serviços de tosa
+- **Vacinações**: Registro e acompanhamento de vacinas aplicadas
+- **Loja Online**: Catálogo de produtos para pets com sistema de compras
+- **Dashboard Administrativo**: Área restrita para gerenciamento do sistema
+- **Autenticação**: Sistema seguro de login com JWT
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ Tecnologias Utilizadas
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **React** 19.1.1 - Biblioteca principal
+- **React Router DOM** 7.9.1 - Roteamento da aplicação
+- **Axios** 1.12.2 - Cliente HTTP
+- **JWT Decode** 4.0.0 - Autenticação
+- **React Scripts** 5.0.1 - Scripts de build e desenvolvimento
 
-### `npm test`
+## 📋 Pré-requisitos
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Antes de começar, certifique-se de ter instalado:
 
-### `npm run build`
+- Node.js (versão 14 ou superior)
+- npm ou yarn
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🔧 Instalação
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Clone o repositório:
+```bash
+git clone https://github.com/seu-usuario/cuidapet-frontend.git
+cd cuidapet-frontend
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Instale as dependências:
+```bash
+npm install
+```
 
-### `npm run eject`
+3. Configure as variáveis de ambiente (se necessário):
+```bash
+# Crie um arquivo .env na raiz do projeto com as configurações necessárias
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🚀 Como Executar
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Desenvolvimento
+```bash
+npm start
+```
+A aplicação abrirá em [http://localhost:3000](http://localhost:3000) automaticamente.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Build para Produção
+```bash
+npm run build
+```
+Cria uma versão otimizada para produção na pasta `build/`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Testes
+```bash
+npm test
+```
+Executa os testes em modo interativo.
 
-## Learn More
+## 📁 Estrutura do Projeto
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── components/          # Componentes reutilizáveis
+│   ├── AnimalForm.js
+│   ├── AnimalList.js
+│   ├── ProdutoForm.js
+│   ├── ProdutoList.js
+│   ├── TosaForm.js
+│   ├── TosaList.js
+│   ├── VacinaForm.js
+│   └── VacinaList.js
+├── pages/              # Páginas da aplicação
+│   ├── HomePage.js
+│   ├── LoginPage.js
+│   ├── AdminPage.js
+│   ├── AnimaisPage.js
+│   ├── TosasPage.js
+│   ├── VacinasPage.js
+│   ├── LojaPage.js
+│   └── AccessDenied.js
+├── hooks/              # React Hooks customizados
+│   └── useAuth.js
+├── utils/              # Utilitários
+│   ├── authUtils.js
+│   └── priceFormatter.js
+├── styles/             # Estilos globais
+└── App.js              # Componente raiz
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔐 Autenticação
 
-### Code Splitting
+O projeto utiliza JWT (JSON Web Tokens) para autenticação. O token é armazenado e utilizado para requisições autenticadas via Axios.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Endpoints Esperados
 
-### Analyzing the Bundle Size
+A aplicação espera uma API backend com os seguintes endpoints:
+- `POST /auth/login` - Login do usuário
+- `POST /auth/register` - Registro de novo usuário
+- `GET /animais` - Listar animais
+- `POST /animais` - Criar animal
+- `GET /tosas` - Listar tosas
+- `POST /tosas` - Criar tosa
+- `GET /vacinas` - Listar vacinas
+- `POST /vacinas` - Criar vacina
+- `GET /produtos` - Listar produtos da loja
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📝 Variáveis de Ambiente
 
-### Making a Progressive Web App
+Configure as seguintes variáveis no arquivo `.env`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```
+REACT_APP_API_URL=http://localhost:8080
+```
 
-### Advanced Configuration
+## 👥 Contribuindo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. Faça um Fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
 
-### Deployment
+## 📄 Licença
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
 
-### `npm run build` fails to minify
+## 📧 Contato
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Para dúvidas ou sugestões sobre o projeto, entre em contato através do GitHub.
+
+---
+
+**Desenvolvido com ❤️ para os amantes de pets**

@@ -1,0 +1,68 @@
+/* Tema global CuidaPET */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+:root {
+  --color-bg: #E3F2FD;
+  --color-primary: #1976D2;
+  --color-secondary: #FFD54F;
+  --color-secondary-light: #FFF9C4;
+  --color-accent: #0288D1;
+  --color-warning: #FF8F00;
+  --color-text: #263238;
+  --color-text-muted: #546E7A;
+  --color-white: #FFFFFF;
+  --color-success: #388E3C;
+  --color-error: #D32F2F;
+
+  --radius-card: 15px;
+  --radius-8: 8px;
+
+  --shadow-sm: 0 2px 4px rgba(25, 118, 210, 0.1);
+  --shadow-md: 0 4px 8px rgba(25, 118, 210, 0.15);
+  --shadow-lg: 0 6px 14px rgba(25, 118, 210, 0.2);
+
+  --font-brand: 'Fredoka One', cursive;
+}
+
+/* Utilitários opcionais */
+.bg-base { background-color: var(--color-bg); }
+.card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+.input {
+  padding: 12px;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-8);
+  font-size: 1rem;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-8);
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-primary:hover { background: var(--color-accent); }
+.btn-primary:disabled { background: var(--color-secondary-light); cursor: not-allowed; }
+
+.btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-8);
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.btn-secondary:hover { background: #5a6268; }
+.btn-secondary:disabled { background: var(--color-secondary-light); cursor: not-allowed; }

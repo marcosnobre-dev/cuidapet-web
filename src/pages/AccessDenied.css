@@ -1,0 +1,104 @@
+.access-denied-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+.access-denied-page .content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.access-denied-container {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid #ffebee;
+  max-width: 600px;
+  width: 100%;
+}
+
+.access-denied-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: #f44336;
+}
+
+.access-denied-container h1 {
+  color: #d32f2f;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.access-denied-message {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.access-denied-description {
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.access-denied-info {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 4px solid #ff5722;
+  text-align: left;
+  margin-top: 20px;
+}
+
+.access-denied-info h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.access-denied-info ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.access-denied-info li {
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .access-denied-page {
+    padding: 10px;
+  }
+  
+  .access-denied-container {
+    padding: 30px 20px;
+    margin: 0 10px;
+  }
+  
+  .access-denied-container h1 {
+    font-size: 2rem;
+  }
+  
+  .access-denied-message {
+    font-size: 1.1rem;
+  }
+  
+  .access-denied-info {
+    padding: 20px;
+    text-align: left;
+  }
+}
